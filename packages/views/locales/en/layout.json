@@ -100,10 +100,14 @@
     "work": "Work",
     "team": "Team"
   },
+  "mobile_tab_bar": {
+    "label": "Quick navigation"
+  },
   "rail": {
     "label": "App navigation",
     "sheet_description": "Switch views and workspaces.",
     "work": "Work",
+    "my_work": "My work",
     "team": "Team",
     "chat": "Chat",
     "autopilots": "Auto",

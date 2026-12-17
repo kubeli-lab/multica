@@ -100,10 +100,14 @@
     "work": "Trabajo",
     "team": "Equipo"
   },
+  "mobile_tab_bar": {
+    "label": "Navegación rápida"
+  },
   "rail": {
     "label": "Navegación de la app",
     "sheet_description": "Cambia de vista y de espacio de trabajo.",
     "work": "Trabajo",
+    "my_work": "Mi trabajo",
     "team": "Equipo",
     "chat": "Chat",
     "autopilots": "Auto",

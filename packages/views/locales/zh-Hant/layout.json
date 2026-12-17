@@ -99,10 +99,14 @@
     "work": "工作",
     "team": "團隊"
   },
+  "mobile_tab_bar": {
+    "label": "快速導覽"
+  },
   "rail": {
     "label": "應用導覽",
     "sheet_description": "切換檢視與工作區。",
     "work": "工作",
+    "my_work": "我的工作",
     "team": "團隊",
     "chat": "聊天",
     "autopilots": "自動化",

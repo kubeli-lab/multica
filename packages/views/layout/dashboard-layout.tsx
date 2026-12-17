@@ -10,6 +10,7 @@ import { AppRail } from "./app-rail";
 import { AppBottomBar } from "./bottom-bar";
 import { AppShellProvider } from "./app-shell-context";
 import { CompactNavSheet } from "./compact-nav-sheet";
+import { AppMobileTabBar } from "./mobile-tab-bar";
 import { DashboardGuard } from "./dashboard-guard";
 import { NavigationProgress } from "./navigation-progress";
 import { ShellRouteDataPrefetch } from "./route-data-prefetch";
@@ -84,6 +85,7 @@ export function DashboardLayout({
                   {extra}
                 </AppShellCard>
                 <AppBottomBar />
+                <AppMobileTabBar />
               </div>
             </ShellRouteDataPrefetch>
           </AppShellProvider>
