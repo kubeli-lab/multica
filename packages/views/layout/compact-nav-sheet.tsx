@@ -23,16 +23,19 @@ import { SpacePanelContent } from "./space-panel";
 export function CompactNavSheet() {
   const { t } = useT("layout");
   const { isCompact, openMobile, setOpenMobile } = useSidebar();
-  const { pathname } = useNavigation();
+  const { pathname, searchParams } = useNavigation();
+  const search = searchParams.toString();
   const shell = useAppShell();
 
   // The sheet covers the page, so leaving through it has to dismiss it or
   // the destination renders underneath and the tap reads as nothing
-  // happened. Keying on `pathname` covers every route out at once: rail
-  // links, panel rows, pins, and the workspace switcher.
+  // happened. Keying on the location covers every route out at once: rail
+  // links, panel rows, pins, and the workspace switcher. The query string
+  // counts too: the built-in issue views (My work, Working, ...) only swap
+  // `?view=` on the same path.
   useEffect(() => {
     setOpenMobile(false);
-  }, [pathname, setOpenMobile]);
+  }, [pathname, search, setOpenMobile]);
 
   if (!isCompact) return null;
   const hasPanel = !!shell?.hasPanel;
