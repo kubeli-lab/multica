@@ -484,6 +484,7 @@
     "hide_column": "Ocultar columna",
     "add_issue_tooltip": "Añadir tarea",
     "empty_column": "Sin tareas",
+    "toggle_column": "Expandir o contraer la columna",
     "empty_grouping": "Ninguna tarea coincide",
     "no_value": "Sin valor",
     "ordered_by": "Tablero ordenado por {{field}}",

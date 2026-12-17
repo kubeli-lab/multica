@@ -509,6 +509,7 @@
     "hide_column": "Скрыть столбец",
     "add_issue_tooltip": "Добавить задачу",
     "empty_column": "Нет задач",
+    "toggle_column": "Развернуть или свернуть колонку",
     "empty_grouping": "Нет подходящих задач",
     "no_value": "Нет значения",
     "ordered_by": "Доска упорядочена по {{field}}",

@@ -310,6 +310,18 @@
     --find-match-foreground: oklch(0.22 0.03 92);
 }
 
+/* Touch input needs larger targets than a mouse. Coarse-pointer devices get a
+   taller button ladder so icon buttons in headers and toolbars stay reachable
+   with a thumb; layouts that hold these buttons are at least 48px tall. */
+@media (pointer: coarse) {
+    :root {
+        --button-height-xs: 2rem;
+        --button-height-sm: 2.25rem;
+        --button-height-default: 2.5rem;
+        --button-height-lg: 2.75rem;
+    }
+}
+
 /* From `md` up quick chat lives in the bottom bar, outside the page card, and
    the corner is free again. */
 @media (min-width: 48rem) {

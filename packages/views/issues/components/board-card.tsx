@@ -153,7 +153,7 @@ export const BoardCardContent = memo(function BoardCardContent({
             <button
               type="button"
               aria-label={priorityLabel}
-              className="inline-flex size-5 shrink-0 items-center justify-center rounded-xs hover:bg-muted/60"
+              className="relative inline-flex size-5 shrink-0 items-center justify-center rounded-xs hover:bg-muted/60 [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-2.5 [@media(pointer:coarse)]:after:content-['']"
             >
               <PriorityIcon priority={issue.priority} />
             </button>

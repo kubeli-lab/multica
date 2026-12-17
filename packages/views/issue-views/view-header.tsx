@@ -395,7 +395,7 @@ export function IssueViewHeader({
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 min-w-0 max-w-64 shrink gap-2 px-2 text-body font-medium text-foreground"
+                      className="h-9 min-w-0 max-w-64 shrink gap-2 px-2 text-body font-medium text-foreground md:h-7"
                     />
                   }
                 >
@@ -489,7 +489,7 @@ export function IssueViewHeader({
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "h-7 min-w-7 shrink-0 gap-1.5 px-1.5 text-muted-foreground",
+                  "h-9 min-w-9 shrink-0 gap-1.5 px-1.5 text-muted-foreground md:h-7 md:min-w-7",
                   filterCount > 0 && "text-foreground",
                 )}
                 aria-label={

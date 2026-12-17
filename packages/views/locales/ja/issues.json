@@ -486,6 +486,7 @@
     "hide_column": "列を非表示",
     "add_issue_tooltip": "タスクを追加",
     "empty_column": "タスクなし",
+    "toggle_column": "列を展開または折りたたむ",
     "empty_grouping": "一致するタスクがありません",
     "no_value": "値なし",
     "ordered_by": "{{field}} 順に並べたボード",

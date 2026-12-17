@@ -78,7 +78,7 @@ type RailBadge =
  * what. A dot must be something the user can clear, so a failed autopilot run
  * is shown in the Autopilots panel only.
  */
-function useRailBadges(guest: boolean): Partial<Record<RailSpaceId, RailBadge>> {
+export function useRailBadges(guest: boolean): Partial<Record<RailSpaceId, RailBadge>> {
   const wsId = useCurrentWorkspace()?.id;
   const memberWsId = guest ? undefined : wsId;
   const p = useWorkspacePaths();
@@ -102,7 +102,7 @@ function useRailBadges(guest: boolean): Partial<Record<RailSpaceId, RailBadge>> 
   return badges;
 }
 
-function RailBadgeMark({ badge, compact }: { badge?: RailBadge; compact?: boolean }) {
+export function RailBadgeMark({ badge, compact }: { badge?: RailBadge; compact?: boolean }) {
   const reduceMotion = useReducedMotion();
   // The ring cuts the badge out of whatever the item is painted with.
   const ring = compact

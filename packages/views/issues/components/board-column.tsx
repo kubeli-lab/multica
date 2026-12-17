@@ -3,7 +3,7 @@
 import { memo, useCallback, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Virtuoso } from "react-virtuoso";
-import { Ban, EyeOff, FolderMinus, MoreHorizontal, Plus, UserMinus } from "@multica/ui/icons";
+import { Ban, ChevronRight, EyeOff, FolderMinus, MoreHorizontal, Plus, UserMinus } from "@multica/ui/icons";
 import { useDroppable } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import type {
@@ -14,6 +14,7 @@ import type {
 } from "@multica/core/types";
 import { Button } from "@multica/ui/components/ui/button";
 import { Skeleton } from "@multica/ui/components/ui/skeleton";
+import { cn } from "@multica/ui/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -38,6 +39,7 @@ import { DeferredPopup } from "../../common/deferred-popup";
 import { DeferredTooltip } from "../../common/deferred-tooltip";
 import { VirtuosoSeed } from "../../common/virtuoso-seed";
 import { useBoardWorkflow } from "./board-workflow-context";
+import { useBoardLayout } from "./board-layout-context";
 import { ColumnHandoff } from "../../workflows/column-handoff";
 import type { IssueCreateDefaults } from "../surface/types";
 import { paletteColor, useReducedMotion } from "@multica/core/appearance";
@@ -149,6 +151,11 @@ export const BoardColumn = memo(function BoardColumn({
   const { t } = useT("issues");
   const { t: tCommon } = useT("common");
   const reduceMotion = useReducedMotion();
+  // On a phone the columns stack as full-width sections; each one folds away
+  // from its header so a long board stays scannable.
+  const { stacked } = useBoardLayout();
+  const [collapsed, setCollapsed] = useState(false);
+  const folded = stacked && collapsed;
 
   // Resolve IDs to Issue objects, preserving parent-provided order
   const resolvedIssues = useMemo(
@@ -214,10 +221,12 @@ export const BoardColumn = memo(function BoardColumn({
   return (
     <div
       data-mc="board-column"
-      style={{ width: BOARD_COL_WIDTH }}
-      className={`group/column relative flex shrink-0 flex-col rounded-board-column bg-board-column p-2 transition-shadow duration-150 motion-reduce:transition-none ${
-        hint ? "ring-2 ring-brand/30" : ""
-      }`}
+      style={stacked ? undefined : { width: BOARD_COL_WIDTH }}
+      className={cn(
+        "group/column relative flex flex-col rounded-board-column bg-board-column p-2 transition-shadow duration-150 motion-reduce:transition-none",
+        stacked ? "w-full" : "shrink-0",
+        hint && "ring-2 ring-brand/30",
+      )}
     >
       {/* A dragged card whose workflow lacks this status cannot land here: the
           column is hatched over and says why. (MUL-7420) */}
@@ -250,8 +259,23 @@ export const BoardColumn = memo(function BoardColumn({
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="mb-2 flex min-h-7 items-center justify-between gap-2 px-1.5">
-        <BoardGroupHeading group={group} count={totalCount ?? issueIds.length} />
+      <div className={cn("flex min-h-7 items-center justify-between gap-2 px-1.5", !folded && "mb-2")}>
+        {stacked ? (
+          <button
+            type="button"
+            aria-expanded={!collapsed}
+            aria-label={t(($) => $.board.toggle_column)}
+            onClick={() => setCollapsed((value) => !value)}
+            className="-ml-1 flex min-h-9 min-w-0 flex-1 items-center gap-1 rounded-md px-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ChevronRight
+              className={cn("size-4 shrink-0 text-muted-foreground", !collapsed && "rotate-90")}
+            />
+            <BoardGroupHeading group={group} count={totalCount ?? issueIds.length} />
+          </button>
+        ) : (
+          <BoardGroupHeading group={group} count={totalCount ?? issueIds.length} />
+        )}
 
         {/* Right: step handler + add + menu */}
         <div className="flex min-w-0 items-center gap-1">
@@ -333,7 +357,8 @@ export const BoardColumn = memo(function BoardColumn({
           )}
         </div>
       </div>
-      <div className="relative min-h-[200px] flex-1 rounded-lg">
+      {!folded && (
+      <div className={cn("relative rounded-lg", !stacked && "min-h-[200px] flex-1")}>
         <AnimatePresence initial={false}>
           {hint && (
             <motion.div
@@ -399,17 +424,19 @@ export const BoardColumn = memo(function BoardColumn({
           // (MUL-4741): the group id is the stable memento key, so every
           // column's offset survives tab switches/reloads independently.
           data-tab-scroll-root={scrollMementoKey}
-          className={`absolute inset-0 overflow-y-auto rounded-lg p-1 transition-colors ${
+          className={cn(
+            "rounded-lg p-1 transition-colors",
+            stacked ? "relative" : "absolute inset-0 overflow-y-auto",
             isOver && sortLabel
               ? "ring-2 ring-brand/25 bg-accent/15"
               : isOver
                 ? "bg-accent/60"
-                : ""
-          }`}
+                : "",
+          )}
         >
           {resolvedIssues.length > 0 ? (
             <SortableContext items={issueIds} strategy={verticalListSortingStrategy}>
-              {resolvedIssues.length <= BOARD_VIRTUALIZE_THRESHOLD ? (
+              {stacked || resolvedIssues.length <= BOARD_VIRTUALIZE_THRESHOLD ? (
                 /* Small column: plain full render (reusing the same
                    itemContent, so it is byte-identical to the virtualized
                    rows). No handoff, no estimates — see
@@ -479,6 +506,7 @@ export const BoardColumn = memo(function BoardColumn({
           )}
         </div>
       </div>
+      )}
     </div>
   );
 });

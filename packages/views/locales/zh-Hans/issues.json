@@ -486,6 +486,7 @@
     "hide_column": "隐藏列",
     "add_issue_tooltip": "新建任务",
     "empty_column": "无任务",
+    "toggle_column": "展开或折叠列",
     "empty_grouping": "没有匹配的任务",
     "no_value": "未设置",
     "ordered_by": "按 {{field}} 排序",

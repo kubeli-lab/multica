@@ -15,6 +15,7 @@ import { AppRail } from "./app-rail";
 import { AppBottomBar } from "./bottom-bar";
 import { AppShellProvider } from "./app-shell-context";
 import { CompactNavSheet } from "./compact-nav-sheet";
+import { AppMobileTabBar } from "./mobile-tab-bar";
 import { DashboardGuard } from "./dashboard-guard";
 import { NavigationProgress } from "./navigation-progress";
 import { KeptRowsRelease } from "./panels/work-panel";
@@ -123,6 +124,7 @@ function DashboardShellBody({
             {extra}
           </AppShellCard>
           {!v1Enabled && <AppBottomBar />}
+          {!v1Enabled && <AppMobileTabBar />}
         </div>
       </ShellRouteDataPrefetch>
     </AppShellProvider>
