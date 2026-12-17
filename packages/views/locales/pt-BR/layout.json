@@ -111,10 +111,14 @@
     "work": "Trabalho",
     "team": "Equipe"
   },
+  "mobile_tab_bar": {
+    "label": "Navegação rápida"
+  },
   "rail": {
     "label": "Navegação do app",
     "sheet_description": "Alterne entre visualizações e espaços de trabalho.",
     "work": "Tarefas",
+    "my_work": "Meu trabalho",
     "team": "Equipe",
     "chat": "Chat",
     "autopilots": "Auto",

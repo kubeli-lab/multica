@@ -109,10 +109,14 @@
     "work": "工作",
     "team": "团队"
   },
+  "mobile_tab_bar": {
+    "label": "快捷导航"
+  },
   "rail": {
     "label": "应用导航",
     "sheet_description": "切换视图和工作区。",
     "work": "工作",
+    "my_work": "我的工作",
     "team": "团队",
     "chat": "聊天",
     "autopilots": "自动化",

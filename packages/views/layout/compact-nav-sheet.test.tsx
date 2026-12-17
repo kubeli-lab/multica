@@ -4,13 +4,17 @@ import { CompactNavSheet } from "./compact-nav-sheet";
 
 const state = vi.hoisted(() => ({
   pathname: "/acme/issues",
+  search: "",
   isCompact: true,
   openMobile: false,
   setOpenMobile: vi.fn(),
 }));
 
 vi.mock("../navigation", () => ({
-  useNavigation: () => ({ pathname: state.pathname }),
+  useNavigation: () => ({
+    pathname: state.pathname,
+    searchParams: new URLSearchParams(state.search),
+  }),
 }));
 vi.mock("@multica/ui/components/ui/sidebar", () => ({
   useSidebar: () => ({
@@ -43,6 +47,7 @@ afterEach(() => {
 
 beforeEach(() => {
   state.pathname = "/acme/issues";
+  state.search = "";
   state.isCompact = true;
   state.openMobile = false;
   state.setOpenMobile.mockClear();
@@ -56,6 +61,15 @@ describe("CompactNavSheet dismissal", () => {
     state.setOpenMobile.mockClear();
 
     state.pathname = "/acme/inbox";
+    rerender(<CompactNavSheet />);
+    expect(state.setOpenMobile).toHaveBeenCalledWith(false);
+  });
+
+  it("dismisses the sheet when only the query string changes", () => {
+    const { rerender } = renderWithI18n(<CompactNavSheet />);
+    state.setOpenMobile.mockClear();
+
+    state.search = "view=my_work";
     rerender(<CompactNavSheet />);
     expect(state.setOpenMobile).toHaveBeenCalledWith(false);
   });

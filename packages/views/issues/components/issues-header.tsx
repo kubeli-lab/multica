@@ -2127,7 +2127,7 @@ export function IssueDisplayControls({
     : LAYOUTS.find(({ mode }) => mode === layout)!.Icon;
   const hasLayoutOptions =
     showColumnToggles || viewMode === "table" || availableCardPropertyOptions.length > 0;
-  const controlButtonClass = "h-8 w-8 gap-1 px-0 text-muted-foreground md:h-7 md:w-auto md:px-2.5";
+  const controlButtonClass = "h-9 w-9 gap-1 px-0 text-muted-foreground md:h-7 md:w-auto md:px-2.5";
   const controlLabelClass = "hidden md:inline @max-3xl/issue-header:hidden";
 
   return (
@@ -2139,7 +2139,7 @@ export function IssueDisplayControls({
               size="sm"
               className={
                 hasActiveFilters
-                  ? "h-8 w-8 gap-1 bg-brand px-0 text-white hover:bg-brand/90 md:h-7 md:w-auto md:px-2.5"
+                  ? "h-9 w-9 gap-1 bg-brand px-0 text-white hover:bg-brand/90 md:h-7 md:w-auto md:px-2.5"
                   : controlButtonClass
               }
             >

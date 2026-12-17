@@ -109,10 +109,14 @@
     "work": "作業",
     "team": "チーム"
   },
+  "mobile_tab_bar": {
+    "label": "クイックナビゲーション"
+  },
   "rail": {
     "label": "アプリナビゲーション",
     "sheet_description": "ビューとワークスペースを切り替えます。",
     "work": "作業",
+    "my_work": "自分の作業",
     "team": "チーム",
     "chat": "チャット",
     "autopilots": "自動化",
