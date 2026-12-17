@@ -492,6 +492,7 @@
     "hide_column": "Masquer la colonne",
     "add_issue_tooltip": "Ajouter une tâche",
     "empty_column": "Aucune tâche",
+    "toggle_column": "Déplier ou replier la colonne",
     "empty_grouping": "Aucune tâche correspondante",
     "no_value": "Aucune valeur",
     "ordered_by": "Tableau trié par {{field}}",

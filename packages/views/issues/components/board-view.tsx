@@ -31,6 +31,8 @@ import type { IssueGrouping, StaticSortField } from "@multica/core/issues/stores
 import { useActorName } from "@multica/core/workspace/hooks";
 import { BoardColumn, BOARD_CARD_WIDTH, type BoardColumnGroup } from "./board-column";
 import { BoardWorkflowContext, type BoardWorkflowContextValue } from "./board-workflow-context";
+import { BoardLayoutContext } from "./board-layout-context";
+import { useIsMobile } from "@multica/ui/hooks/use-mobile";
 import {
   issueStatusWorkflow,
   resolveProjectWorkflow,
@@ -576,6 +578,11 @@ function BoardViewImpl({
     issueMapRef.current = issueMap;
   }
 
+  // Below `md` the columns stack as collapsible sections instead of scrolling
+  // sideways, so the board reads like a list on a phone.
+  const stacked = useIsMobile();
+  const boardLayout = useMemo(() => ({ stacked }), [stacked]);
+
   const sensors = useSensors(
     useSensor(IssueCardPointerSensor, {
       activationConstraint: { distance: 5 },
@@ -845,6 +852,7 @@ function BoardViewImpl({
 
   return (
     <BoardWorkflowContext.Provider value={boardWorkflow}>
+    <BoardLayoutContext.Provider value={boardLayout}>
     <DndContext
       sensors={sensors}
       collisionDetection={collisionDetection}
@@ -855,18 +863,23 @@ function BoardViewImpl({
     >
       <div
         ref={attachScroller}
-        onPointerDown={pan.onPointerDown}
-        onPointerMove={pan.onPointerMove}
-        onPointerUp={pan.onPointerUp}
-        onPointerCancel={pan.onPointerCancel}
-        onLostPointerCapture={pan.onLostPointerCapture}
+        onPointerDown={stacked ? undefined : pan.onPointerDown}
+        onPointerMove={stacked ? undefined : pan.onPointerMove}
+        onPointerUp={stacked ? undefined : pan.onPointerUp}
+        onPointerCancel={stacked ? undefined : pan.onPointerCancel}
+        onLostPointerCapture={stacked ? undefined : pan.onLostPointerCapture}
         data-board-scroller=""
         data-tab-scroll-root="board"
         className={cn(
-          "flex flex-1 min-h-0 gap-4 overflow-x-auto p-2",
-          // While a side peek is open, a trailing spacer as wide as the panel
-          // lets every column scroll clear of it (IssuePeekHost).
-          "group-data-[peek-open]/peek:after:w-(--issue-peek-width) group-data-[peek-open]/peek:after:shrink-0 group-data-[peek-open]/peek:after:content-['']",
+          "flex flex-1 min-h-0 p-2",
+          stacked
+            ? "flex-col gap-3 overflow-y-auto overflow-x-hidden"
+            : [
+                "gap-4 overflow-x-auto",
+                // While a side peek is open, a trailing spacer as wide as the panel
+                // lets every column scroll clear of it (IssuePeekHost).
+                "group-data-[peek-open]/peek:after:w-(--issue-peek-width) group-data-[peek-open]/peek:after:shrink-0 group-data-[peek-open]/peek:after:content-['']",
+              ],
         )}
       >
         {groups.length === 0 ? (
@@ -959,6 +972,7 @@ function BoardViewImpl({
         ) : null}
       </DragOverlay>
     </DndContext>
+    </BoardLayoutContext.Provider>
     <WorkflowHandoffConfirmDialog
       issue={pendingHandoff?.issue ?? null}
       toStatus={pendingHandoff?.status ?? ""}

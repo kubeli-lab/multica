@@ -484,6 +484,7 @@
     "hide_column": "열 숨기기",
     "add_issue_tooltip": "태스크 추가",
     "empty_column": "태스크 없음",
+    "toggle_column": "열 펼치기 또는 접기",
     "empty_grouping": "일치하는 태스크가 없습니다",
     "no_value": "값 없음",
     "ordered_by": "{{field}} 기준으로 정렬된 보드",
