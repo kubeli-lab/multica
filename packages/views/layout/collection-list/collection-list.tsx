@@ -128,6 +128,7 @@ const ROW_HEIGHT = 36;
 const HEADER_HEIGHT = 36;
 const GROUP_HEIGHT = 50;
 const PRIMARY_MIN = 200;
+const NARROW_PRIMARY_MIN = 128;
 const DEFAULT_WIDTH = 120;
 const VIRTUALIZE_AFTER = 80;
 
@@ -143,9 +144,16 @@ function gridTemplate<T>(
 ) {
   const tracks = [`${EDGE}px`];
   if (selectable && wide) tracks.push(`${SLOT}px`);
+  // Below the wide breakpoint the core columns may shrink toward their width
+  // instead of holding it, so a phone-width grid never scrolls sideways. The
+  // primary column keeps a readable floor and gives the rest to those columns.
+  const hasCore = columns.some((col, i) => i > 0 && col.core);
   columns.forEach((col, i) => {
-    if (i === 0) tracks.push(wide ? `minmax(${col.width ?? PRIMARY_MIN}px,1fr)` : "minmax(0,1fr)");
-    else if (wide || col.core) tracks.push(`${col.width ?? DEFAULT_WIDTH}px`);
+    if (i === 0) {
+      if (wide) tracks.push(`minmax(${col.width ?? PRIMARY_MIN}px,1fr)`);
+      else tracks.push(hasCore ? `minmax(${NARROW_PRIMARY_MIN}px,1fr)` : "minmax(0,1fr)");
+    } else if (wide) tracks.push(`${col.width ?? DEFAULT_WIDTH}px`);
+    else if (col.core) tracks.push(`minmax(0,${col.width ?? DEFAULT_WIDTH}px)`);
   });
   if (menu) tracks.push(`${MENU}px`);
   tracks.push(`${EDGE}px`);
