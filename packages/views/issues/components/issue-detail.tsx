@@ -141,6 +141,7 @@ import { IssueAgentHeaderChip } from "./issue-agent-header-chip";
 import { IssuePresenceHeaderChip } from "./issue-presence-header-chip";
 import { ExecutionLogSection } from "./execution-log-section";
 import { WakeupsSection } from "./wakeups-section";
+import { WakeupsMobileEntry } from "./wakeups-mobile-entry";
 import { useWakeupText } from "./wakeup-presentation";
 import { QuickActionsSection } from "./quick-actions-section";
 import { PluginPanelSection } from "../../plugins";
@@ -4371,6 +4372,17 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
             </AppLink>
           )}
 
+          {isMobile && !guest && !isPeek && (
+            <WakeupsMobileEntry
+              issueId={issue.id}
+              closed={issueClosed}
+              onOpen={(empty) => {
+                if (empty) setSidebarReveal("wakeups");
+                setMobileSidebarOpen(true);
+              }}
+            />
+          )}
+
           {isPeek && (
             <div className="mt-3">
               <IssuePropertyPills
@@ -5083,7 +5095,13 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
     return withPreview(
       <div className="flex flex-1 min-h-0">
         {detailContent}
-        <Sheet open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen}>
+        <Sheet
+          open={mobileSidebarOpen}
+          onOpenChange={(open) => {
+            setMobileSidebarOpen(open);
+            if (!open) setSidebarReveal(null);
+          }}
+        >
           <SheetContent
             side="right"
             showCloseButton={false}
