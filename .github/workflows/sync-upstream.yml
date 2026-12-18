@@ -1,0 +1,35 @@
+name: Sync upstream
+
+# Fork-only: rebase main onto multica-ai/multica main and force-push it.
+# Pushing upstream commits that touch .github/workflows needs a token with the
+# `workflow` scope; set the SYNC_TOKEN secret for that, otherwise the default
+# GITHUB_TOKEN is used.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebase:
+    if: github.repository != 'multica-ai/multica'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: sync-upstream
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+      - name: Rebase main onto upstream/main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/multica-ai/multica.git
+          git fetch upstream main
+          git rebase upstream/main
+      - name: Push
+        run: git push --force-with-lease origin main
