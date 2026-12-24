@@ -32,6 +32,7 @@ import { BoardColumn, BOARD_CARD_WIDTH, type BoardColumnGroup } from "./board-co
 import { BoardWorkflowContext, type BoardWorkflowContextValue } from "./board-workflow-context";
 import { BoardLayoutContext } from "./board-layout-context";
 import { useIsMobile } from "@multica/ui/hooks/use-mobile";
+import { cn } from "@multica/ui/lib/utils";
 import {
   issueStatusWorkflow,
   resolveProjectWorkflow,

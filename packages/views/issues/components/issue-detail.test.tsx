@@ -1626,10 +1626,16 @@ describe("IssueDetail (shared)", () => {
       mockViewport.isMobile = true;
       renderDetail({ defaultSidebarOpen: true });
       await loaded("Title of issue-1");
-      expectSidebarRequests(0);
+      // The phone wakeups entry shows a count, so it alone loads up front.
+      const { listIssueWakeups, ...sheetOnly } = sidebarApi;
+      await waitFor(() => expect(listIssueWakeups).toHaveBeenCalledTimes(1));
+      for (const [name, request] of Object.entries(sheetOnly)) expect(request, name).not.toHaveBeenCalled();
 
       toggleSidebar();
-      await waitFor(() => expectSidebarRequests(1));
+      // The sheet's Wakeups section may refetch what the entry already loaded.
+      await waitFor(() => {
+        for (const [name, request] of Object.entries(sheetOnly)) expect(request, name).toHaveBeenCalledTimes(1);
+      });
     });
 
     it("loads nothing for a peek, which has no sidebar", async () => {

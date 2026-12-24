@@ -63,6 +63,7 @@ vi.mock("./workspace-loader", () => ({ AppShellSkeleton: () => null }));
 vi.mock("./app-rail", () => ({ AppRail: () => <nav data-testid="app-rail" /> }));
 vi.mock("./bottom-bar", () => ({ AppBottomBar: () => <div data-testid="app-bottom-bar" /> }));
 vi.mock("./compact-nav-sheet", () => ({ CompactNavSheet: () => null }));
+vi.mock("./mobile-tab-bar", () => ({ AppMobileTabBar: () => null }));
 vi.mock("./space-panel", () => ({ SpacePanel: () => <aside data-testid="space-panel" /> }));
 vi.mock("./v1-sidebar", () => ({
   V1Sidebar: () => <aside data-testid="v1-sidebar" />,
